@@ -1,0 +1,47 @@
+{
+  "name": "Nutrition Tracker",
+  "short_name": "NutriTrack",
+  "description": "Track your nutrition with AI-powered food analysis",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4CAF50",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/vite.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": ["health", "fitness", "food"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Log Meal",
+      "short_name": "Log",
+      "description": "Take a photo to log a new meal",
+      "url": "/"
+    },
+    {
+      "name": "View History",
+      "short_name": "History",
+      "description": "View your meal history",
+      "url": "/history"
+    },
+    {
+      "name": "Analytics",
+      "short_name": "Analytics",
+      "description": "View nutrition analytics",
+      "url": "/analytics"
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+.history-page {
+  padding: 20px;
+  padding-bottom: 100px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.page-header {
+  margin-bottom: 20px;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  color: #333;
+}
+
+.date-filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 10px 16px;
+  background-color: #f5f5f5;
+  color: #666;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover {
+  background-color: #e0e0e0;
+}
+
+.filter-btn.active {
+  background-color: #4caf50;
+  color: white;
+}
+
+.custom-date-wrapper {
+  position: relative;
+}
+
+.date-input {
+  padding: 10px 16px;
+  background-color: #f5f5f5;
+  color: #666;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.date-input:hover {
+  background-color: #e0e0e0;
+}
+
+.date-input.active {
+  background-color: #4caf50;
+  color: white;
+}
+
+.error-message {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffebee;
+  color: #c62828;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.error-message button {
+  background-color: #c62828;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  color: #666;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #e0e0e0;
+  border-top-color: #4caf50;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.empty-icon {
+  width: 80px;
+  height: 80px;
+  color: #ccc;
+  margin-bottom: 20px;
+}
+
+.empty-state h2 {
+  margin: 0 0 8px 0;
+  color: #333;
+}
+
+.empty-state p {
+  margin: 0;
+  color: #666;
+}
+
+.meals-by-date {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.date-group {
+  background: transparent;
+}
+
+.date-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.date-header h2 {
+  margin: 0;
+  font-size: 1rem;
+  color: #333;
+  font-weight: 600;
+}
+
+.date-totals {
+  display: flex;
+  gap: 12px;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.date-totals span {
+  padding: 4px 8px;
+  background: #f5f5f5;
+  border-radius: 4px;
+}
+
+.date-totals span:first-child {
+  color: #4caf50;
+  font-weight: 600;
+}
+
+.date-meals {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .page-header h1 {
+    color: #fff;
+  }
+
+  .filter-btn {
+    background-color: #2a2a2a;
+    color: #ccc;
+  }
+
+  .filter-btn:hover {
+    background-color: #333;
+  }
+
+  .filter-btn.active {
+    background-color: #4caf50;
+    color: white;
+  }
+
+  .date-input {
+    background-color: #2a2a2a;
+    color: #ccc;
+  }
+
+  .date-input:hover {
+    background-color: #333;
+  }
+
+  .date-input.active {
+    background-color: #4caf50;
+    color: white;
+  }
+
+  .error-message {
+    background-color: #4a1c1c;
+    color: #ff8a80;
+  }
+
+  .loading-state {
+    color: #aaa;
+  }
+
+  .spinner {
+    border-color: #333;
+    border-top-color: #66bb6a;
+  }
+
+  .empty-icon {
+    color: #555;
+  }
+
+  .empty-state h2 {
+    color: #fff;
+  }
+
+  .empty-state p {
+    color: #aaa;
+  }
+
+  .date-header {
+    border-bottom-color: #333;
+  }
+
+  .date-header h2 {
+    color: #fff;
+  }
+
+  .date-totals {
+    color: #aaa;
+  }
+
+  .date-totals span {
+    background: #2a2a2a;
+  }
+
+  .date-totals span:first-child {
+    color: #66bb6a;
+  }
+}
+
+/* Tablet and desktop - adjust for side navigation */
+@media (min-width: 768px) {
+  .history-page {
+    padding-left: 100px;
+    padding-bottom: 20px;
+  }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 480px) {
+  .history-page {
+    padding: 16px;
+    padding-bottom: 100px;
+  }
+
+  .date-filters {
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    flex: 1;
+    min-width: calc(50% - 4px);
+    text-align: center;
+  }
+
+  .custom-date-wrapper {
+    width: 100%;
+  }
+
+  .date-input {
+    width: 100%;
+  }
+
+  .date-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .date-totals {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}

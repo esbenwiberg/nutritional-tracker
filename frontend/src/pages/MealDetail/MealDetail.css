@@ -1,0 +1,539 @@
+.meal-detail-page {
+  padding: 20px;
+  padding-bottom: 100px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.btn-back {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  background: none;
+  border: none;
+  color: #4caf50;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.btn-back:hover {
+  color: #43a047;
+}
+
+.btn-back svg {
+  width: 20px;
+  height: 20px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-edit,
+.btn-delete {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-edit {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.btn-edit:hover {
+  background-color: #bbdefb;
+}
+
+.btn-delete {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+.btn-delete:hover:not(:disabled) {
+  background-color: #ffcdd2;
+}
+
+.btn-delete:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.loading-state,
+.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #e0e0e0;
+  border-top-color: #4caf50;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-state p {
+  color: #666;
+  margin-top: 16px;
+}
+
+.error-state h2 {
+  margin: 0 0 8px 0;
+  color: #333;
+}
+
+.error-state p {
+  margin: 0 0 24px 0;
+  color: #666;
+}
+
+.error-message {
+  background-color: #ffebee;
+  color: #c62828;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.meal-info {
+  margin-bottom: 24px;
+}
+
+.meal-info h1 {
+  margin: 0 0 8px 0;
+  font-size: 1.5rem;
+  color: #333;
+}
+
+.meal-timestamp {
+  margin: 0;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.meal-totals,
+.meal-foods {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.meal-totals h2,
+.meal-foods h2 {
+  margin: 0 0 16px 0;
+  font-size: 1.1rem;
+  color: #333;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.totals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 12px;
+}
+
+.total-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.total-item.microbiome {
+  background: #e8f5e9;
+}
+
+.total-value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.total-label {
+  font-size: 0.8rem;
+  color: #888;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.foods-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.food-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  gap: 16px;
+}
+
+.food-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.food-name {
+  font-weight: 600;
+  color: #333;
+}
+
+.food-portion {
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.food-macros {
+  display: flex;
+  gap: 12px;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.food-macros span:first-child {
+  color: #4caf50;
+  font-weight: 500;
+}
+
+/* Edit mode styles */
+.foods-edit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.food-edit-card {
+  padding: 16px;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.food-edit-header {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.food-name-input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.food-portion-input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+  box-sizing: border-box;
+}
+
+.btn-remove {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background-color: #ffebee;
+  color: #c62828;
+  border: none;
+  border-radius: 6px;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-remove:hover:not(:disabled) {
+  background-color: #ffcdd2;
+}
+
+.btn-remove:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.food-macros-edit {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.macro-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.macro-input-group label {
+  font-size: 0.75rem;
+  color: #888;
+  text-transform: uppercase;
+}
+
+.macro-input-group input {
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.btn-primary,
+.btn-secondary {
+  flex: 1;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background-color: #4caf50;
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #43a047;
+}
+
+.btn-primary:disabled {
+  background-color: #a5d6a7;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background-color: #f5f5f5;
+  color: #666;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #e0e0e0;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .btn-back {
+    color: #66bb6a;
+  }
+
+  .btn-back:hover {
+    color: #81c784;
+  }
+
+  .btn-edit {
+    background-color: #1a3a5c;
+    color: #64b5f6;
+  }
+
+  .btn-edit:hover {
+    background-color: #1e4a7c;
+  }
+
+  .btn-delete {
+    background-color: #4a1c1c;
+    color: #ff8a80;
+  }
+
+  .btn-delete:hover:not(:disabled) {
+    background-color: #5a2c2c;
+  }
+
+  .spinner {
+    border-color: #333;
+    border-top-color: #66bb6a;
+  }
+
+  .loading-state p {
+    color: #aaa;
+  }
+
+  .error-state h2 {
+    color: #fff;
+  }
+
+  .error-state p {
+    color: #aaa;
+  }
+
+  .error-message {
+    background-color: #4a1c1c;
+    color: #ff8a80;
+  }
+
+  .meal-info h1 {
+    color: #fff;
+  }
+
+  .meal-timestamp {
+    color: #aaa;
+  }
+
+  .meal-totals,
+  .meal-foods {
+    background: #1e1e1e;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  .meal-totals h2,
+  .meal-foods h2 {
+    color: #fff;
+    border-bottom-color: #333;
+  }
+
+  .total-item {
+    background: #2a2a2a;
+  }
+
+  .total-item.microbiome {
+    background: #1b3d1f;
+  }
+
+  .total-value {
+    color: #fff;
+  }
+
+  .food-card {
+    background: #2a2a2a;
+  }
+
+  .food-name {
+    color: #fff;
+  }
+
+  .food-macros {
+    color: #aaa;
+  }
+
+  .food-macros span:first-child {
+    color: #66bb6a;
+  }
+
+  .food-edit-card {
+    background: #2a2a2a;
+  }
+
+  .food-name-input,
+  .food-portion-input,
+  .macro-input-group input {
+    background-color: #333;
+    border-color: #444;
+    color: #fff;
+  }
+
+  .btn-remove {
+    background-color: #4a1c1c;
+    color: #ff8a80;
+  }
+
+  .btn-remove:hover:not(:disabled) {
+    background-color: #5a2c2c;
+  }
+
+  .edit-actions {
+    border-top-color: #333;
+  }
+
+  .btn-secondary {
+    background-color: #333;
+    color: #ccc;
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background-color: #444;
+  }
+}
+
+/* Tablet and desktop - adjust for side navigation */
+@media (min-width: 768px) {
+  .meal-detail-page {
+    padding-left: 100px;
+    padding-bottom: 20px;
+  }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 480px) {
+  .meal-detail-page {
+    padding: 16px;
+    padding-bottom: 100px;
+  }
+
+  .meal-totals,
+  .meal-foods {
+    padding: 16px;
+  }
+
+  .totals-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .food-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .food-macros {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .food-macros-edit {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .edit-actions {
+    flex-direction: column-reverse;
+  }
+}

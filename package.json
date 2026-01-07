@@ -1,0 +1,46 @@
+{
+  "name": "nutrition-tracker",
+  "version": "1.0.0",
+  "description": "AI-powered nutrition tracking app with food image analysis",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && cd frontend && npm install && cd ../functions && npm install",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:functions": "cd functions && npm run start",
+    "build:frontend": "cd frontend && npm run build",
+    "build:functions": "cd functions && npm run build",
+    "test:frontend": "cd frontend && npm test",
+    "test:functions": "cd functions && npm test",
+    "test": "npm run test:frontend && npm run test:functions",
+    "lint:frontend": "cd frontend && npm run lint",
+    "seed": "npx ts-node scripts/seed-data.ts",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "docker:reset": "docker-compose down -v"
+  },
+  "devDependencies": {
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3",
+    "mongodb": "^6.3.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/nutrition-tracker.git"
+  },
+  "keywords": [
+    "nutrition",
+    "food-tracking",
+    "ai",
+    "openai",
+    "gpt-4-vision",
+    "react",
+    "azure-functions",
+    "mongodb"
+  ],
+  "author": "",
+  "license": "MIT"
+}

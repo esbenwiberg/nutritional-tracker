@@ -1,0 +1,194 @@
+.skeleton {
+  background-color: #e9ecef;
+  border-radius: 4px;
+}
+
+.skeleton-pulse {
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Text Skeleton */
+.skeleton-text {
+  height: 16px;
+  width: 100%;
+  margin-bottom: 8px;
+  border-radius: 4px;
+}
+
+/* Circle Skeleton */
+.skeleton-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+/* Rectangle Skeleton */
+.skeleton-rectangle {
+  width: 100%;
+  height: 100px;
+  border-radius: 8px;
+}
+
+/* Card Skeleton */
+.skeleton-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.skeleton-card-image {
+  width: 100%;
+  height: 150px;
+  background-color: #e9ecef;
+}
+
+.skeleton-card-content {
+  padding: 16px;
+}
+
+/* Chart Skeleton */
+.skeleton-chart {
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  height: 200px;
+}
+
+.skeleton-chart-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  height: 100%;
+  gap: 8px;
+}
+
+.skeleton-chart-bar {
+  flex: 1;
+  max-width: 40px;
+  background-color: #e9ecef;
+  border-radius: 4px 4px 0 0;
+}
+
+/* Meal Card Skeleton */
+.skeleton-meal-card {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  margin-bottom: 12px;
+}
+
+.skeleton-meal-image {
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  background-color: #e9ecef;
+  flex-shrink: 0;
+}
+
+.skeleton-meal-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skeleton-meal-macros {
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+/* Chart Container Skeleton */
+.skeleton-chart-container {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.skeleton-chart-title {
+  width: 150px;
+  height: 20px;
+  background-color: #e9ecef;
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+
+.skeleton-chart-area {
+  width: 100%;
+  height: calc(100% - 36px);
+  background-color: #e9ecef;
+  border-radius: 8px;
+}
+
+/* Settings Skeleton */
+.skeleton-settings {
+  padding: 20px;
+}
+
+.skeleton-settings-section {
+  margin-bottom: 24px;
+}
+
+.skeleton-settings-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+/* Analytics Skeleton */
+.skeleton-analytics {
+  padding: 16px;
+}
+
+.skeleton-analytics-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.skeleton-summary-card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 480px) {
+  .skeleton-meal-card {
+    flex-direction: column;
+  }
+
+  .skeleton-meal-image {
+    width: 100%;
+    height: 120px;
+  }
+
+  .skeleton-analytics-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
